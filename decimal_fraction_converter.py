@@ -8,6 +8,9 @@ import sys
 from decimal import Decimal, InvalidOperation
 from fractions import Fraction
 
+MAX_DECIMAL_DIGITS = 10_000
+MAX_ADJUSTED_EXPONENT = 10_000
+
 
 def decimal_to_fraction(value: str, max_denominator: int | None = None) -> Fraction:
     """Parse decimal text without binary-float rounding and reduce it."""
@@ -19,6 +22,8 @@ def decimal_to_fraction(value: str, max_denominator: int | None = None) -> Fract
         raise ValueError(f"invalid decimal: {value!r}") from exc
     if not decimal.is_finite():
         raise ValueError("decimal must be finite")
+    if len(decimal.as_tuple().digits) > MAX_DECIMAL_DIGITS or abs(decimal.adjusted()) > MAX_ADJUSTED_EXPONENT:
+        raise ValueError("decimal exceeds the supported size (10,000 significant digits or decimal exponent)")
     result = Fraction(decimal)
     return result.limit_denominator(max_denominator) if max_denominator else result
 

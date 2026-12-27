@@ -45,6 +45,16 @@ class DecimalFractionTests(unittest.TestCase):
             with self.subTest(value=value), self.assertRaises(ValueError):
                 decimal_to_fraction(value)
 
+    def test_rejects_extreme_exponents_before_fraction_expansion(self):
+        for value in ("1e1000000", "1e-1000000"):
+            with self.subTest(value=value), self.assertRaisesRegex(ValueError, "supported size"):
+                decimal_to_fraction(value)
+
+    def test_rejects_excessive_significant_digits(self):
+        value = "0." + "1" * 10_001
+        with self.assertRaisesRegex(ValueError, "supported size"):
+            decimal_to_fraction(value)
+
 
 if __name__ == "__main__":
     unittest.main()
