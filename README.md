@@ -16,6 +16,8 @@ py decimal_fraction_converter.py 0.333333 --max-denominator 10
 
 The JSON result includes numerator, denominator, and a fraction string. Without `--max-denominator`, the decimal value is represented exactly. The limit must be a positive integer. Invalid or non-finite values return exit code `2`.
 
+To keep exact fraction construction and JSON output bounded, values may contain at most 10,000 significant digits and their adjusted decimal exponent must be between `-10000` and `10000`.
+
 ## Tests
 
 ```powershell
